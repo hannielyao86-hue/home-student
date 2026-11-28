@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.homestudent.controller.RegisterController"
+      styleClass="login-shell" prefWidth="1000" prefHeight="720">
+    <VBox styleClass="login-card">
+        <Label text="HOME STUDENT" styleClass="brand-title"/>
+        <Label text="Inscription étudiant" styleClass="page-title"/>
+        <VBox spacing="7">
+            <Label text="Prénom" styleClass="field-label"/>
+            <TextField fx:id="firstNameField" promptText="Prénom"/>
+        </VBox>
+        <VBox spacing="7">
+            <Label text="Nom" styleClass="field-label"/>
+            <TextField fx:id="lastNameField" promptText="Nom"/>
+        </VBox>
+        <VBox spacing="7">
+            <Label text="Adresse e-mail" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="nom@exemple.fr"/>
+        </VBox>
+        <VBox spacing="7">
+            <Label text="Mot de passe (10 caractères minimum)" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Choisissez un mot de passe"/>
+        </VBox>
+        <VBox spacing="7">
+            <Label text="Confirmer le mot de passe" styleClass="field-label"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Saisissez-le à nouveau"
+                           onAction="#handleRegistration"/>
+        </VBox>
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+        <Button text="Envoyer ma demande" styleClass="primary-button" maxWidth="Infinity"
+                onAction="#handleRegistration"/>
+        <Button text="Retour à la connexion" styleClass="link-button" onAction="#backToLogin"/>
+        <padding><Insets top="8" right="0" bottom="0" left="0"/></padding>
+    </VBox>
+</VBox>
